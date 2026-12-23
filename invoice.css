@@ -1,0 +1,17 @@
+#invoice .banner { border-bottom: 2px solid var(--neon-pink); margin-bottom: 20px; }
+#invoice h2 { line-height: 1.6; }
+#invoice .parties { display: flex; flex-wrap: wrap; gap: 20px; margin: 20px 0; }
+#invoice .parties div { flex: 1 1 220px; }
+#invoice input, #invoice button { font: inherit; color: #fff; background: #0d0d1a; border: 1px solid var(--neon-cyan); border-radius: 3px; padding: 6px 8px; }
+#invoice input { color-scheme: dark; }
+#invoice .parties input, #invoice td input { width: 100%; margin-bottom: 6px; }
+#invoice table { width: 100%; border-collapse: collapse; }
+#invoice th { color: var(--neon-yellow); border-bottom: 2px solid var(--neon-pink); padding: 6px; }
+#invoice th:last-child { width: 30%; }
+#invoice td { padding: 2px; }
+#invoice .number { text-align: right; }
+#invoice .buttons { display: flex; gap: 8px; margin: 12px 0; }
+#invoice .totals { display: grid; grid-template-columns: auto minmax(0, 180px); justify-content: end; align-items: center; gap: 8px 12px; text-align: right; }
+#invoice .totals input { width: 100%; }
+#invoice output { color: var(--neon-yellow); }
+#invoice .terms { margin-top: 24px; overflow-wrap: anywhere; }

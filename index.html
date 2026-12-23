@@ -1,59 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Invoice</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Futures Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="slider.css">
+<link rel="stylesheet" href="apps.css">
 </head>
 <body>
-  <form id="invoice" autocomplete="off">
-    <header>
-      <h1>Company Name</h1>
-      <p>Address, City, ST, ZIP Code<br>Phone Number | Fax Number</p>
-    </header>
+  
+  <header>
+    <img src="logo.jpg" alt="Company Logo">
+    <h1>PIXEL FUTURES CO.</h1>
+  </header>
+
+  <!-- Navigation bar: semantic nav + unordered list -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li class="has-dropdown">
+        <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="inventory-menu">Inventory</button>
+        <ul class="submenu" id="inventory-menu">
+          <li><a href="inventory.html">All Items</a></li>
+          <li><a href="inventory.html#consoles">Consoles</a></li>
+          <li><a href="inventory.html#games">Games</a></li>
+        </ul>
+      </li>
+      <li><a href="trade-in.html">Trade-In Info</a></li>
+      <li><a href="applications.html">Applications</a></li>
+      <li><a href="invoice.html">Invoice</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <p class="tagline">BUILDING TOMORROW, ONE PIXEL AT A TIME</p>
 
     <section>
-      <h2>Invoice # 100</h2>
-      <label class="date">Date: <input type="date" id="date"></label>
+      <h2>&gt; INTRO</h2>
+      <p>Welcome to Pixel Futures Co., a retro game store that buys, sells, and trades classic consoles and games. We focus on systems like the PlayStation 2, Nintendo Wii, GameCube, and the original Xbox, so the games you grew up with can find a home in your life again.</p>
     </section>
 
-    <section class="parties">
-      <div>
-        <h2>Bill To</h2>
-        <input aria-label="Customer name or company" placeholder="Name | Company">
-        <input aria-label="Customer address" placeholder="Address, City, ST, ZIP Code">
-        <input aria-label="Customer phone" type="tel" placeholder="Phone">
+    <section>
+      <h2>&gt; FEATURED ITEMS</h2>
+      <p class="note">Sample featured items for the prototype.</p>
+      <div class="card-grid">
+        <article class="card item">
+          <figure class="item-photo"><img src="images/gamecube-console.png" alt="Purple Nintendo GameCube console with its controller" loading="lazy"><figcaption>Nintendo GameCube &ndash; Good</figcaption></figure>
+          <p class="meta">Platform: GameCube<br>Condition: Good</p><p class="price">$89.99</p>
+        </article>
+        <article class="card item">
+          <figure class="item-photo"><img src="images/ps2-console.png" alt="Black PlayStation 2 console standing upright on its blue stand" loading="lazy"><figcaption>PlayStation 2 &ndash; Good</figcaption></figure>
+          <p class="meta">Platform: PlayStation 2<br>Condition: Good</p><p class="price">$64.99</p>
+        </article>
+        <article class="card item">
+          <figure class="item-photo"><img src="images/wii-console.jpg" alt="Retail box for a black Nintendo Wii console with a Wii Remote" loading="lazy"><figcaption>Nintendo Wii &ndash; Good</figcaption></figure>
+          <p class="meta">Platform: Wii<br>Condition: Good</p><p class="price">$59.99</p>
+        </article>
       </div>
-      <div>
-        <h2>For</h2>
-        <input aria-label="Product or service description" placeholder="Product Description">
-      </div>
+      <p><a href="inventory.html">See all inventory &gt;</a></p>
     </section>
 
-    <table>
-      <thead><tr><th>Item Description</th><th>Amount</th></tr></thead>
-      <tbody id="items"></tbody>
-    </table>
+    <section>
+      <h2>&gt; ABOUT ME</h2>
+      <p>I'm Irving Melendez, a lifelong gamer with a growing interest in game design and older consoles. I'm building Pixel Futures Co. as part of my coursework, a brand rooted in nostalgia, made by someone who never really stopped loving retro gaming.</p>
+    </section>
 
-    <div class="buttons">
-      <button type="button" id="addRow">Add row</button>
-      <button type="button" id="clear">Clear</button>
-    </div>
+    <section class="gallery">
+      <h2>&gt; GALLERY</h2>
 
-    <div class="totals">
-      <span>Subtotal</span><output id="subtotal">$0.00</output>
-      <label for="taxRate">Tax Rate (%)</label><input id="taxRate" class="number" inputmode="decimal">
-      <label for="other">Other Costs ($)</label><input id="other" class="number" inputmode="decimal">
-      <strong>Total Cost</strong><output id="total">$0.00</output>
-    </div>
+      <div class="px-slider" id="pxSlider" role="region" aria-roledescription="carousel" aria-label="Retro game shop photo slideshow">
+        <div class="px-stage">
+        <figure class="px-slide active">
+          <img class="px-bg" src="slide-console-collection.jpg" alt="" aria-hidden="true">
+          <img class="px-img" src="slide-console-collection.jpg" alt="A pile of classic game consoles and controllers from Atari to Xbox 360">
+          <figcaption class="px-caption"><h3>A Lifetime of Consoles</h3><p>Atari to Xbox 360, every generation under one roof.</p></figcaption>
+        </figure>
+        <figure class="px-slide">
+          <img class="px-bg" src="slide-cartridge-wall.jpg" alt="" aria-hidden="true">
+          <img class="px-img" src="slide-cartridge-wall.jpg" alt="Store wall packed with NES and SNES game cartridges" loading="lazy">
+          <figcaption class="px-caption"><h3>The Cartridge Wall</h3><p>Hundreds of NES and SNES carts, ready to play.</p></figcaption>
+        </figure>
+        <figure class="px-slide">
+          <img class="px-bg" src="slide-game-station.jpg" alt="" aria-hidden="true">
+          <img class="px-img" src="slide-game-station.jpg" alt="Retro game store counter glowing with neon light" loading="lazy">
+          <figcaption class="px-caption"><h3>Neon Nights</h3><p>Browse the glass case for rare finds and new arrivals.</p></figcaption>
+        </figure>
+        <figure class="px-slide">
+          <img class="px-bg" src="slide-retro-handheld.jpg" alt="" aria-hidden="true">
+          <img class="px-img" src="slide-retro-handheld.jpg" alt="Retro handheld console glowing on a wooden stand" loading="lazy">
+          <figcaption class="px-caption"><h3>Handheld Hidden Gems</h3><p>Little systems with big memories.</p></figcaption>
+        </figure>
+        </div>
+        <button type="button" class="px-btn px-prev" id="pxPrev" aria-label="Previous slide">&#9664;</button>
+        <button type="button" class="px-btn px-next" id="pxNext" aria-label="Next slide">&#9654;</button>
+        <button type="button" class="px-btn px-play" id="pxPlay" aria-label="Pause slideshow">&#10074;&#10074;</button>
+        <div class="px-progress"><span id="pxProgress"></span></div>
+      </div>
 
-    <footer>
-      <p>Make all checks payable to Company Name</p>
-      <p>If you have any questions concerning this invoice, use the following contact information:<br>
-      Contact Name, Phone Number, Email<br>Thank you for your business!</p>
-    </footer>
-  </form>
+      <div class="px-thumbs" id="pxThumbs">
+      <button type="button" class="px-thumb active" aria-label="Show slide 1: A Lifetime of Consoles"><img src="slide-console-collection-thumb.jpg" alt=""></button>
+      <button type="button" class="px-thumb" aria-label="Show slide 2: The Cartridge Wall"><img src="slide-cartridge-wall-thumb.jpg" alt=""></button>
+      <button type="button" class="px-thumb" aria-label="Show slide 3: Neon Nights"><img src="slide-game-station-thumb.jpg" alt=""></button>
+      <button type="button" class="px-thumb" aria-label="Show slide 4: Handheld Hidden Gems"><img src="slide-retro-handheld-thumb.jpg" alt=""></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Pixel Futures Co. All Rights Reserved.</p>
+    <p>
+      <a href="https://github.com/Yuukibluestar" target="_blank">GitHub</a> |
+      <a href="mailto:melendezirving518@gmail.com">Email</a> |
+      <a href="#">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener('mousemove', (e) => {
+      const dot = document.createElement('div');
+      dot.className = 'cursor-trail';
+      dot.style.left = e.pageX + 'px';
+      dot.style.top = e.pageY + 'px';
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 500);
+    });
+  </script>
   <script src="script.js"></script>
+  <script src="slider.js"></script>
+
 </body>
 </html>
