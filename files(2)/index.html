@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <form id="invoice" autocomplete="off">
+    <header>
+      <h1>Company Name</h1>
+      <p>Address, City, ST, ZIP Code<br>Phone Number | Fax Number</p>
+    </header>
+
+    <section>
+      <h2>Invoice # 100</h2>
+      <label class="date">Date: <input type="date" id="date"></label>
+    </section>
+
+    <section class="parties">
+      <div>
+        <h2>Bill To</h2>
+        <input aria-label="Customer name or company" placeholder="Name | Company">
+        <input aria-label="Customer address" placeholder="Address, City, ST, ZIP Code">
+        <input aria-label="Customer phone" type="tel" placeholder="Phone">
+      </div>
+      <div>
+        <h2>For</h2>
+        <input aria-label="Product or service description" placeholder="Product Description">
+      </div>
+    </section>
+
+    <table>
+      <thead><tr><th>Item Description</th><th>Amount</th></tr></thead>
+      <tbody id="items"></tbody>
+    </table>
+
+    <div class="buttons">
+      <button type="button" id="addRow">Add row</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+
+    <div class="totals">
+      <span>Subtotal</span><output id="subtotal">$0.00</output>
+      <label for="taxRate">Tax Rate (%)</label><input id="taxRate" class="number" inputmode="decimal">
+      <label for="other">Other Costs ($)</label><input id="other" class="number" inputmode="decimal">
+      <strong>Total Cost</strong><output id="total">$0.00</output>
+    </div>
+
+    <footer>
+      <p>Make all checks payable to Company Name</p>
+      <p>If you have any questions concerning this invoice, use the following contact information:<br>
+      Contact Name, Phone Number, Email<br>Thank you for your business!</p>
+    </footer>
+  </form>
+  <script src="script.js"></script>
+</body>
+</html>
